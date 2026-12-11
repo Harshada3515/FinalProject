@@ -1,0 +1,40 @@
+import { Injectable } from '@angular/core';
+import { API_URL } from './api.config';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface ICategory {
+  id?: number;
+  name: string;
+  imageUrl:string;
+}
+
+@Injectable({
+  providedIn: 'root',
+})
+export class CategoryService {
+  private baseUrl = `${API_URL}/categories`;
+
+  constructor(private http:HttpClient) {}
+
+  save(category:ICategory):Observable<ICategory>{
+    return this.http.post<ICategory>(this.baseUrl,category);
+  }
+
+  update(id:number,category:ICategory):Observable<ICategory>{
+    return this.http.put<ICategory>(`${this.baseUrl}?id=${id}`,category)
+  }
+
+  delete(id:number):Observable<void>{
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  getAll():Observable<ICategory[]>{
+   return this.http.get<ICategory[]>(this.baseUrl);
+  }
+
+  getById(id:number):Observable<ICategory>{
+   return this.http.get<ICategory>(`${this.baseUrl}/${id}`);
+  }
+
+}

@@ -1,0 +1,24 @@
+<div class="container mt-3 d-flex justify-content-center align-items-center" 
+        style="height: 80vh;">
+    <form class="row g-3">
+        <div class="card shadow-lg p-3 m-2" style="width: 28rem;">
+
+            <h1 class="text-center">Admin Login</h1>
+            <label for="email" class="form-lable">Email</label>
+            <input type="text" class="form-control" id="email" 
+            [(ngModel)]="loginObj.email" placeholder="Email" name="email">
+            <br>
+            <label for="password" class="form-lable">Password</label>
+            <input type="password" class="form-control" id="password" 
+            [(ngModel)]="loginObj.password"  placeholder="Password" name="password">
+              
+            <div class="alert alert-danger" role="alert" *ngIf="error">
+                {{error}}
+            </div>
+            <button class="btn btn-outline-primary mt-3" (click)="login()">
+                <span *ngIf="!isLoading">Login</span>
+                <span *ngIf="isLoading" class="spinner spinner-border-sm"></span>
+            </button>
+        </div>
+    </form>
+</div>

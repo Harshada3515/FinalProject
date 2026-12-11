@@ -1,0 +1,59 @@
+
+
+<div class="card p-3 shadow-sm mb-2">
+    <h4>{{ isEdit ? 'Edit Category' : 'Add New Category' }}</h4>
+    <div class="row mt-3">
+        <div class="alert alert-success" role="alert" *ngIf="success">
+           {{success}}
+        </div>
+        <div class="alert alert-danger" role="alert" *ngIf="error">
+            {{error}}
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Category Name</label>
+            <input class="form-control" name="name" [(ngModel)]="categoryObj.name" >
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Image</label>
+            <input type="file" class="form-control" (change)="onImageSelect($event)">
+        </div>
+
+        <div class="col-md-6 mb-3" >
+            <label>Preview</label><br>
+            <img [src]="imagePreview" class="img-thumbnail" style="width: 120px;">
+        </div>
+
+        <div class="col-12 mt-2">
+            <button class="btn btn-primary" *ngIf="!isEdit" (click)="save()">Add</button>
+            <button class="btn btn-success" *ngIf="isEdit" (click)="update()">Update</button>
+            <button class="btn btn-secondary ms-2" >Clear</button>
+        </div>
+
+    </div>
+</div>
+
+<table class="table table-bordered shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let cat of categoryList;let srNo = index">
+            <td>{{srNo+1}}</td>
+            <td>
+                <img [src]="cat.imageUrl" alt=""  class="img-thumbnail" style="width: 120px;">
+            </td>
+            <td>{{cat.name}}</td>
+            <td>
+                <button class="btn btn-warning me-2" (click)="edit(cat)">Edit</button>
+                <button class="btn btn-danger" (click)="delete(cat.id!)">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
