@@ -1,0 +1,15 @@
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-md-3 p-2" *ngFor="let p of productList; let i= index">
+            <div class="card">
+                <img [src]="p.images[0].imageUrl" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">{{p.name}}</h5>
+                    <p class="card-text">{{p.price | currency:'INR'}}
+                    </p>
+                    <a href="" class="btn btn-primary">View More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
