@@ -58,11 +58,18 @@ export const routes: Routes = [
             (m) => m.ProfileComponent,
           ),
       },
-       {
+      {
         path: 'products',
         loadComponent: () =>
           import('./components/customer/productlist/productlist.component').then(
             (m) => m.ProductlistComponent,
+          ),
+      },
+      {
+        path: 'product/:id',
+        loadComponent: () =>
+          import('./components/customer/product-details/product-details.component').then(
+            (m) => m.ProductDetailsComponent,
           ),
       },
     ],

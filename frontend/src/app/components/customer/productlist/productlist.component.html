@@ -1,15 +1,131 @@
-<div class="container mt-3">
-    <div class="row">
-        <div class="col-md-3 p-2" *ngFor="let p of productList; let i= index">
-            <div class="card">
-                <img [src]="p.images[0].imageUrl" class="card-img-top" alt="...">
-                <div class="card-body">
-                    <h5 class="card-title">{{p.name}}</h5>
-                    <p class="card-text">{{p.price | currency:'INR'}}
-                    </p>
-                    <a href="" class="btn btn-primary">View More</a>
+<div class="container-fluid py-4 product-page">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">Our Products</h4>
+                <p class="text-muted mb-0">Explore our latest collection</p>
+            </div>
+
+            <span class="badge bg-primary fs-6">
+                {{ filteredList.length }} Products
+            </span>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-4">
+
+                <div class="card border-0 shadow-sm filter-card">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0">Filters</h5>
+
+                            <button class="btn btn-sm btn-outline-danger" (click)="clearFilters()">
+                                Clear All
+                            </button>
+                        </div>
+                        <hr>
+                        <h6 class="fw-bold mb-2">Search Product</h6>
+
+                        <input type="text" class="form-control mb-4" placeholder="Search products..."
+                            [(ngModel)]="searchText" (input)="applyFilters()">
+
+                        <h6 class="fw-bold mb-1">Companies</h6>
+
+                        <div class="form-check mb-2" *ngFor="let c of companyList">
+
+                            <input class="form-check-input" type="checkbox" [id]="'company-' + c.id"
+                                [checked]="selectedCompanyIds.includes(c.id!)" (change)="toggleCompany(c.id!)">
+
+                            <label class="form-check-label" [for]="'company-' + c.id">
+                                {{ c.name }}
+                            </label>
+                        </div>
+
+                        <hr class="my-2">
+
+                        <h6 class="fw-bold mb-1">Categories</h6>
+                        <div class="form-check mb-2" *ngFor="let cat of categoryList">
+
+                            <input class="form-check-input" type="checkbox" [id]="'category-' + cat.id"
+                                [checked]="selectedCategoryIds.includes(cat.id!)" (change)="toggleCategory(cat.id!)">
+
+                            <label class="form-check-label" [for]="'category-' + cat.id">
+                                {{ cat.name }}
+                            </label>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <div class="col-lg-9 col-md-8">
+                <div class="row mb-4 g-3">
+                    <div class="col-md-7">
+                        <h5 class="fw-semibold mb-0">
+                            Showing Products
+                        </h5>
+                        <small class="text-muted">
+                            {{ filteredList.length }} results found
+                        </small>
+                    </div>
+                    <div class="col-md-5">
+                        <select class="form-select" [(ngModel)]="sortOrder" (change)="applyFilters()">
+                            <option value="">Sort By</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row g-4" *ngIf="filteredList.length > 0">
+                    <div class="col-xl-4 col-lg-6 col-md-12" *ngFor="let p of filteredList">
+                        <div class="card product-card h-100 border-0 shadow-sm">
+                            <div class="product-image">
+                                <img [src]="p.images[0].imageUrl" [alt]="p.name">
+                                <span class="badge bg-success stock-badge" *ngIf="p.available">
+                                    Available
+                                </span>
+                                <span class="badge bg-danger stock-badge" *ngIf="p.available === false">
+                                    Unavailable
+                                </span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <small class="text-primary fw-semibold">
+                                    {{ p.company.name }}
+                                </small>
+                                <h5 class="card-title fw-bold mt-2">
+                                    {{ p.name }}
+                                </h5>
+                                <p class="text-muted small mb-2">
+                                    {{ p.category.name }}
+                                </p>
+                                <h5 class="text-success fw-bold mb-3">
+                                    {{ p.price | currency:'INR':'symbol':'1.0-0' }}
+                                </h5>
+                                <div class="mt-auto">
+                                    <a [routerLink]="['/customer/product/'+ p.id]" class="btn btn-primary w-100">
+                                        View More
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center py-5" *ngIf="filteredList.length === 0">
+                    <h4 class="text-muted">No Products Found!</h4>
+                    <p class="text-muted">
+                        Try changing your filters or search keyword.
+                    </p>
+                    <button class="btn btn-outline-primary" (click)="clearFilters()">
+                        Clear Filters
+                    </button>
+
+                </div>
+
+            </div>
+
         </div>
     </div>
 </div>
